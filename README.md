@@ -1,7 +1,9 @@
-# Restaurant Menu Importer (Rails API Challenge)
+# Restaurant Menu APP (Rails API Challenge)
 
 This repository contains a Ruby on Rails API-only application built as part of a hiring process technical challenge.
 The goal is to implement a system that can **import restaurant, menu, and menu item data from a JSON file**, persist it in the database, and provide proper logging, validations, and error handling.
+
+<img width="900" height="300" alt="Frame" src="https://github.com/user-attachments/assets/51535125-8f61-444d-8dae-a775582cae84" />
 
 ---
 
