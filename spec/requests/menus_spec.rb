@@ -3,6 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Menus API', type: :request do
+  let!(:restaurant) { create(:restaurant) }
   let!(:menus) do
     [
       create(:menu, name: 'Main'),
@@ -44,7 +45,7 @@ RSpec.describe 'Menus API', type: :request do
 
   describe 'POST /menus' do
     context 'with valid params' do
-      let(:params) { { menu: { name: 'Lunch' } } }
+      let(:params) { { menu: { name: 'Lunch', restaurant_id: restaurant.id } } }
 
       it 'creates a menu' do
         expect {
@@ -65,16 +66,29 @@ RSpec.describe 'Menus API', type: :request do
 
     context 'with invalid params' do
       it 'does not create with blank name' do
-        params = { menu: { name: '   ' } }
+        params = { menu: { name: '   ', restaurant_id: restaurant.id } }
         expect {
           post '/menus', params: params.to_json, headers: json_headers
         }.not_to change(Menu, :count)
       end
 
       it 'returns error for blank name' do
-        params = { menu: { name: '   ' } }
+        params = { menu: { name: '   ', restaurant_id: restaurant.id } }
         post '/menus', params: params.to_json, headers: json_headers
         expect(body_json['name']).to include("can't be blank")
+      end
+
+      it 'does not create without restaurant_id' do
+        params = { menu: { name: 'No Restaurant' } }
+        expect {
+          post '/menus', params: params.to_json, headers: json_headers
+        }.not_to change(Menu, :count)
+      end
+
+      it 'returns error when restaurant_id is missing' do
+        params = { menu: { name: 'No Restaurant' } }
+        post '/menus', params: params.to_json, headers: json_headers
+        expect(body_json.keys).to include('restaurant')
       end
     end
   end
