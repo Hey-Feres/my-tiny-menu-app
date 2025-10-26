@@ -5,7 +5,10 @@ class MenuItem < ApplicationRecord
 
   delegate :restaurant_id, to: :menu, allow_nil: true
 
-  validates :name, presence: true, allow_blank: false
+  validates :name,
+            presence: true,
+            allow_blank: false,
+            uniqueness: { scope: :menu_id, case_sensitive: false }
 
   validates :price_cents,
             presence: true,
